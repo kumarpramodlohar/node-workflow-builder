@@ -81,6 +81,34 @@ The app will be available at http://localhost:3000.
 npm run build
 ```
 
+## How Users Work with the App
+
+1. Open the app in the browser.
+2. From the left-side toolbar, drag a node such as Input, LLM, Output, or Text onto the canvas.
+3. Drag additional nodes to build your workflow.
+4. Click and connect nodes to define the flow between steps.
+5. Use the canvas to rearrange and refine the structure until the workflow matches your intended logic.
+
+### Example: Create an is_dag True/False workflow
+
+You can model a simple decision-based workflow like this:
+
+- Drag an Input node to represent the starting point.
+- Drag an LLM node to evaluate the condition such as `is_dag`.
+- Create two output branches:
+  - one path for the `true` case
+  - one path for the `false` case
+- Connect the LLM node to both outputs so the workflow shows the decision logic clearly.
+
+Example structure:
+
+```text
+Input -> LLM (check is_dag) -> True Output
+                           \-> False Output
+```
+
+This helps users visually represent a conditional flow where one branch runs when the condition is true and another runs when it is false.
+
 ## Notes
 
 This project is a frontend-only workflow editor and currently focuses on the visual design experience for building pipelines.
